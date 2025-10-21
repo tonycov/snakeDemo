@@ -46,9 +46,14 @@
 
   // Initialize or reset the game
   function reset() {
+    // Ensure head is the first element and neck is behind it (opposite of dir)
+    const cx = Math.floor(gridSize / 2);
+    const cy = Math.floor(gridSize / 2);
+
+    // With initial dir {x:1,y:0} the neck should be to the left of the head.
     snake = [
-      { x: Math.floor(gridSize / 2) - 1, y: Math.floor(gridSize / 2) },
-      { x: Math.floor(gridSize / 2), y: Math.floor(gridSize / 2) },
+      { x: cx, y: cy },           // head
+      { x: cx - 1, y: cy },       // neck (behind head)
     ];
     dir = { x: 1, y: 0 };
     nextDir = { x: 1, y: 0 };
